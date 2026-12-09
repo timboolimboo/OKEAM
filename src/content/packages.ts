@@ -23,7 +23,7 @@ export const packages: Package[] = [
     features: [
       "Everything in Adopt",
       "A longer recovery note",
-      "Your name at the station (placeholder)",
+      "Your name remembered at the station",
     ],
     cta: "Adopt Plus",
     featured: true,

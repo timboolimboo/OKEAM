@@ -51,7 +51,7 @@ export default function HomePage() {
       <section id="about" className="scroll-mt-24 py-16 md:py-24">
         <Container className="grid items-center gap-12 md:grid-cols-2">
           <ImageBlob>
-            <Media image={{ scene: "care", seed: 2 }} alt={about.imageAlt} />
+            <Media image={about.image} alt={about.imageAlt} sizes="(max-width: 768px) 100vw, 50vw" />
           </ImageBlob>
           <div>
             <SectionHeader title={about.title} lede={about.lede} />
@@ -93,13 +93,13 @@ export default function HomePage() {
             <SectionHeader
               eyebrow="Patients"
               title="Turtles in our care"
-              lede="Names, stories, and photos are placeholders. Real patients will replace them."
+              lede="John Peter and Irrequieta are still healing. Others have already gone back to the sea."
             />
             <Button href="/adopt" variant="secondary">
               See adoptions
             </Button>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {homePatients.map((patient) => (
               <PatientCard key={patient.id} patient={patient} />
             ))}
@@ -152,17 +152,13 @@ export default function HomePage() {
             </div>
             <div className="grid grid-cols-5 gap-4 lg:col-span-7">
               <ImageBlob className="col-span-5 sm:col-span-3 sm:row-span-2">
-                <Media image={{ scene: "station", seed: 1 }} alt={visit.images.mainAlt} />
+                <Media image={visit.images.main.src} alt={visit.images.main.alt} sizes="(max-width: 768px) 100vw, 40vw" />
               </ImageBlob>
-              <div className="col-span-5 overflow-hidden rounded-3xl bg-ocean-100 sm:col-span-2 sm:aspect-auto">
-                <div className="aspect-[4/3] sm:h-full">
-                  <Media image={{ scene: "release", seed: 4 }} alt={visit.images.sideAlt} />
-                </div>
+              <div className="relative col-span-5 aspect-[4/3] overflow-hidden rounded-3xl bg-ocean-100 sm:col-span-2 sm:aspect-auto sm:h-full">
+                <Media image={visit.images.side.src} alt={visit.images.side.alt} sizes="(max-width: 768px) 100vw, 25vw" />
               </div>
-              <div className="col-span-5 overflow-hidden rounded-3xl bg-ocean-100 sm:col-span-2">
-                <div className="aspect-[4/3] sm:h-full">
-                  <Media image={{ scene: "turtle", seed: 9 }} alt={visit.images.detailAlt} />
-                </div>
+              <div className="relative col-span-5 aspect-[4/3] overflow-hidden rounded-3xl bg-ocean-100 sm:col-span-2 sm:h-full">
+                <Media image={visit.images.detail.src} alt={visit.images.detail.alt} sizes="(max-width: 768px) 100vw, 25vw" />
               </div>
             </div>
           </div>

@@ -122,21 +122,27 @@ export function Media({
   alt,
   className,
   showChip = true,
+  sizes = "(max-width: 768px) 100vw, 40vw",
+  fit = "cover",
 }: {
   image: MediaRef;
   alt: string;
   className?: string;
   showChip?: boolean;
+  sizes?: string;
+  fit?: "cover" | "contain";
 }) {
   if (typeof image === "string") {
     return (
-      <Image
-        src={image}
-        alt={alt}
-        width={1200}
-        height={900}
-        className={cn("h-full w-full object-cover", className)}
-      />
+      <div className={cn("relative h-full w-full", className)}>
+        <Image
+          src={image}
+          alt={alt}
+          fill
+          sizes={sizes}
+          className={fit === "contain" ? "object-contain" : "object-cover"}
+        />
+      </div>
     );
   }
   return (

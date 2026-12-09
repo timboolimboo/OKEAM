@@ -9,6 +9,7 @@ import { PackageCard } from "@/components/PackageCard";
 import { PatientCard } from "@/components/PatientCard";
 import { SectionHeader } from "@/components/SectionHeader";
 import { StepCard } from "@/components/StepCard";
+import { adoptClosing, adoptGift, adoptHero, adoptReasons } from "@/content/adopt";
 import { faq } from "@/content/faq";
 import { adoptionPackages, friendsPackage } from "@/content/packages";
 import { adoptablePatients } from "@/content/patients";
@@ -21,49 +22,26 @@ export const metadata: Metadata = {
     "Adopt a sea turtle in rehabilitation on Madeira, give an adoption as a gift, or become a Friend of OKEAM.",
 };
 
-const reasons = [
-  {
-    icon: "turtle" as const,
-    title: "Rescue, treatment and release",
-    text: "Your gift pays for the path from the first phone call to the day they swim off.",
-  },
-  {
-    icon: "path" as const,
-    title: "Follow the journey",
-    text: "We share simple updates while your turtle is in care. No noise, just how they are doing.",
-  },
-  {
-    icon: "heart" as const,
-    title: "Support a registered NGO",
-    text: "OKEAM is a registered non-profit. Your donation may be tax-deductible, depending on where you live.",
-  },
-];
-
 export default function AdoptPage() {
   return (
     <>
       <section className="py-14 md:py-20">
         <Container className="grid items-center gap-12 md:grid-cols-2">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ocean-700">Adopt a turtle</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ocean-700">{adoptHero.eyebrow}</p>
             <h1 className="mt-3 font-heading text-4xl font-medium leading-[1.1] tracking-tight text-ink sm:text-5xl">
-              Help a sea turtle find its way home.
+              {adoptHero.title}
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-700 md:text-lg">
-              Choose a patient and follow their recovery. Adoptions fund food, medicine, and the daily work of the station.
-            </p>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-700 md:text-lg">{adoptHero.lede}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="#turtles">Choose a turtle</Button>
-              <Button href="#gift" variant="secondary">
-                Give as a gift
+              <Button href={adoptHero.primaryCta.href}>{adoptHero.primaryCta.label}</Button>
+              <Button href={adoptHero.secondaryCta.href} variant="secondary">
+                {adoptHero.secondaryCta.label}
               </Button>
             </div>
           </div>
           <ImageBlob>
-            <Media
-              image={{ scene: "release", seed: 2 }}
-              alt="Placeholder photo of a sea turtle on its way back to the water"
-            />
+            <Media image={adoptHero.image} alt={adoptHero.imageAlt} sizes="(max-width: 768px) 100vw, 50vw" />
           </ImageBlob>
         </Container>
       </section>
@@ -76,8 +54,15 @@ export default function AdoptPage() {
             lede="A single gift covers real days of care: clean water, food, and the people beside the tank."
           />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {reasons.map((reason) => (
-              <FeatureCard key={reason.title} icon={reason.icon} title={reason.title} text={reason.text} />
+            {adoptReasons.map((reason) => (
+              <FeatureCard
+                key={reason.title}
+                icon={reason.icon}
+                title={reason.title}
+                text={reason.text}
+                image={reason.image}
+                imageAlt={reason.imageAlt}
+              />
             ))}
           </div>
         </Container>
@@ -117,9 +102,9 @@ export default function AdoptPage() {
           <SectionHeader
             eyebrow="Patients"
             title="Choose your turtle"
-            lede="These turtles are open for adoption. Every name and photo is a placeholder."
+            lede="John Peter and Irrequieta are open for adoption while they are in care."
           />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
             {adoptablePatients.map((patient) => (
               <PatientCard key={patient.id} patient={patient} action="adopt" />
             ))}
@@ -132,19 +117,15 @@ export default function AdoptPage() {
           <div className="grid items-center gap-8 overflow-hidden rounded-[2rem] bg-sand md:grid-cols-2">
             <div className="p-6 md:p-10">
               <ImageBlob>
-                <Media image={{ scene: "care", seed: 5 }} alt="Placeholder photo of a turtle being cared for" />
+                <Media image={adoptGift.image} alt={adoptGift.imageAlt} sizes="(max-width: 768px) 100vw, 40vw" />
               </ImageBlob>
             </div>
             <div className="px-6 pb-10 md:py-12 md:pr-12">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ocean-700">A gift</p>
-              <h2 className="mt-3 font-heading text-3xl font-medium tracking-tight text-ink md:text-4xl">
-                Perfect as a Christmas gift
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-neutral-700">
-                Give an adoption in someone else’s name. We will prepare a certificate they can keep. Gift checkout is a placeholder for now.
-              </p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ocean-700">{adoptGift.eyebrow}</p>
+              <h2 className="mt-3 font-heading text-3xl font-medium tracking-tight text-ink md:text-4xl">{adoptGift.title}</h2>
+              <p className="mt-4 text-base leading-relaxed text-neutral-700">{adoptGift.lede}</p>
               <Button href={checkoutHref({ packageId: "adopt", intent: "gift" })} className="mt-6">
-                Give an adoption
+                {adoptGift.cta}
               </Button>
             </div>
           </div>
@@ -184,8 +165,11 @@ export default function AdoptPage() {
 
       <section className="bg-ocean-50 py-16 md:py-24">
         <Container className="text-center">
-          <h2 className="font-heading text-3xl font-medium tracking-tight text-ink md:text-4xl">Ready to help a turtle home?</h2>
-          <p className="mx-auto mt-4 max-w-xl text-neutral-700">Choose a patient, or support every turtle in care.</p>
+          <div className="relative mx-auto mb-6 h-28 w-40">
+            <Media image={adoptGift.pattern} alt={adoptGift.patternAlt} fit="contain" sizes="160px" />
+          </div>
+          <h2 className="font-heading text-3xl font-medium tracking-tight text-ink md:text-4xl">{adoptClosing.title}</h2>
+          <p className="mx-auto mt-4 max-w-xl text-neutral-700">{adoptClosing.lede}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button href="#turtles">Choose a turtle</Button>
             <Button href={checkoutHref({ packageId: "friends", intent: "friend" })} variant="secondary">

@@ -2,13 +2,13 @@
  * Home hero background.
  *
  * To swap the film, replace the files in /public/video or change the paths
- * below. See the "Hero video" section of the README for the ffmpeg command
- * that rebuilds the lighter mobile file.
+ * below. See the "Hero video" section of the README. The poster is also the
+ * still shown when the video cannot play.
  */
 export const heroMedia = {
   src: "/video/hero.mp4",
   mobileSrc: "/video/hero-mobile.mp4",
-  poster: "/video/hero-poster.jpg",
+  poster: "/images/loggerhead-turtle-banner.webp",
 } as const;
 
 export const heroContent = {
