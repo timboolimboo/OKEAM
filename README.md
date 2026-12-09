@@ -9,7 +9,15 @@ Two public pages, no backend, and no payment provider. Content, photos, and the 
 | Route | What it is |
 | --- | --- |
 | `/` | Home: hero, about, rehabilitation, patients, packages, team, visit, partners, social, footer |
+| `/about` | About the NGO |
+| `/rehabilitation` | Rescue, treatment, and release |
+| `/patients` | Patient directory with filters, plus example satellite tracks |
 | `/adopt` | Adopt a turtle: why, three steps, packages, patients, gift, Friends of OKEAM, FAQ |
+| `/team` | Team placeholders |
+| `/visit` | Station visits, max. 10 people a day |
+| `/support` | Get involved: adopt, monthly gifts, visits |
+| `/contact` | Placeholder contact form (nothing is sent) |
+| `/privacy`, `/imprint` | Placeholder legal pages |
 | `/checkout` | Placeholder only. Adopt, gift, and monthly buttons land here. Nothing is charged. |
 
 ## Run it
@@ -65,6 +73,9 @@ Team names, partner names, and contact details are still placeholders. Patient n
 | `src/content/site.ts` | Navigation, about, visit, contact, social handle |
 | `src/content/hero.ts` | Hero headline, video paths, and poster |
 | `src/content/adopt.ts` | Adopt page hero, reasons, gift block, and closing line |
+| `src/content/directory.ts` | Patients page cards and filter labels |
+| `src/content/tracking.ts` | Example satellite tracks (swap this for a live tag API later) |
+| `src/content/pages.ts` | About, rehabilitation, team, visit, support, contact, and legal copy |
 
 ### Photos
 

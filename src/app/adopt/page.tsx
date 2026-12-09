@@ -132,7 +132,7 @@ export default function AdoptPage() {
         </Container>
       </section>
 
-      <section className="pb-16 md:pb-8" aria-labelledby="friends-title">
+      <section id="friends" className="scroll-mt-24 pb-16 md:pb-8" aria-labelledby="friends-title">
         <Container>
           <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-ocean-200 bg-ocean-50 p-7 md:flex-row md:items-center md:p-10">
             <div className="max-w-xl">

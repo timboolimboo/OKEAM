@@ -146,7 +146,7 @@ export default function HomePage() {
                 {visit.limit}
               </p>
               <p className="mt-3 text-sm text-neutral-700">{visit.hours}</p>
-              <Button href="#contact" variant="primary" className="mt-6">
+              <Button href="/visit" variant="primary" className="mt-6">
                 {visit.cta}
               </Button>
             </div>

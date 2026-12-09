@@ -17,7 +17,9 @@ export function NewsletterForm() {
       <label htmlFor="newsletter-email" className="text-sm font-medium text-white">
         Stay in the loop
       </label>
-      <p className="mt-1 text-sm leading-relaxed text-white">A short note when a turtle goes home. This list is not connected yet.</p>
+      <p className="mt-1 text-sm leading-relaxed text-white">
+        Patient updates, releases and ways to help — about once a month. This list is not connected yet.
+      </p>
       <div className="mt-3 flex gap-2">
         <input
           id="newsletter-email"
@@ -25,7 +27,7 @@ export function NewsletterForm() {
           type="email"
           required
           autoComplete="email"
-          placeholder="you@example.com"
+          placeholder="Your email address"
           className="w-full rounded-full border border-white/40 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-neutral-700"
         />
         <Button type="submit" variant="on-dark">
