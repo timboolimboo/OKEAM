@@ -9,9 +9,8 @@ import { Logo } from "@/components/Logo";
 import { navLinks } from "@/content/site";
 import { cn } from "@/lib/cn";
 
-function resolveHref(href: string, pathname: string) {
-  if (pathname === "/" && href.startsWith("/#")) return href.slice(1);
-  return href;
+function isActive(href: string, pathname: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function Navigation() {
@@ -44,11 +43,11 @@ export function Navigation() {
         <nav aria-label="Primary" className="hidden md:block">
           <ul className="flex items-center gap-6">
             {navLinks.map((link) => {
-              const active = link.href === "/adopt" && pathname.startsWith("/adopt");
+              const active = isActive(link.href, pathname);
               return (
                 <li key={link.href}>
                   <Link
-                    href={resolveHref(link.href, pathname)}
+                    href={link.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "text-sm text-neutral-700 hover:text-ink",
@@ -86,7 +85,8 @@ export function Navigation() {
               <li key={link.href} className="border-b border-neutral-100 last:border-b-0">
                 <Link
                   ref={index === 0 ? firstLinkRef : undefined}
-                  href={resolveHref(link.href, pathname)}
+                  href={link.href}
+                  aria-current={isActive(link.href, pathname) ? "page" : undefined}
                   className="block py-3 text-base text-ink"
                   onClick={() => setOpenPath(null)}
                 >

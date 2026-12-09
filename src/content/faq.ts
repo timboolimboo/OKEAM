@@ -5,13 +5,13 @@ export const faq: FaqEntry[] = [
     id: "receive",
     question: "What do I receive when I adopt?",
     answer:
-      "A certificate with the turtle’s placeholder name, and a few short notes while they are in care. The finished adoption pack is still being designed.",
+      "A certificate with your turtle’s name, and a few short notes while they are in care. You will also hear from us on the day they are released.",
   },
   {
     id: "gift",
     question: "Can I give an adoption as a gift?",
     answer:
-      "Yes. It is an easy Christmas gift, or a gift any day. We will make the certificate out to someone else. How it is delivered is still a placeholder.",
+      "Yes. It makes a gentle Christmas gift, or a gift on any day. We will make the certificate out to someone else.",
   },
   {
     id: "tax",
@@ -29,7 +29,7 @@ export const faq: FaqEntry[] = [
     id: "visit",
     question: "Can I visit the turtle I adopt?",
     answer:
-      "Sometimes, yes. Groups stay small — no more than 10 visitors a day — so the turtles can rest. Visiting hours are still a placeholder.",
+      "Sometimes, yes. We welcome no more than 10 visitors a day, so the turtles can rest. Ask when you would like to come.",
   },
   {
     id: "money",

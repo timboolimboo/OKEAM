@@ -4,20 +4,20 @@ export const rehabilitationSteps: Step[] = [
   {
     title: "Rescue",
     text: "Fishers, divers, and people on the beach call when a turtle is in trouble. We bring it in gently.",
-    image: { scene: "turtle", seed: 1 },
-    imageAlt: "Placeholder image for a sea turtle rescue",
+    image: "/images/rescue-3.webp",
+    imageAlt: "Hands hold a sea turtle on a boat, with a fishing net in the water beside it",
   },
   {
     title: "Treatment",
     text: "A vet checks the injuries. The team feeds, cleans, and watches until strength comes back.",
-    image: { scene: "care", seed: 2 },
-    imageAlt: "Placeholder image for a turtle in treatment",
+    image: "/images/rehabilitation.webp",
+    imageAlt: "A loggerhead sea turtle swims in a rehabilitation tank",
   },
   {
     title: "Release",
     text: "When the turtle is ready, we carry it to the water and stay until it swims out.",
-    image: { scene: "release", seed: 3 },
-    imageAlt: "Placeholder image for a turtle release",
+    image: "/images/release-2.webp",
+    imageAlt: "A sea turtle is released back into the ocean",
   },
 ];
 
@@ -32,6 +32,6 @@ export const adoptionSteps: Step[] = [
   },
   {
     title: "Follow the journey",
-    text: "You receive a certificate and short updates. The pack itself is still a placeholder.",
+    text: "You receive a certificate and short updates while they heal, then a note on release day.",
   },
 ];

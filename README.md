@@ -9,7 +9,15 @@ Two public pages, no backend, and no payment provider. Content, photos, and the 
 | Route | What it is |
 | --- | --- |
 | `/` | Home: hero, about, rehabilitation, patients, packages, team, visit, partners, social, footer |
+| `/about` | About the NGO |
+| `/rehabilitation` | Rescue, treatment, and release |
+| `/patients` | Patient directory with filters, plus example satellite tracks |
 | `/adopt` | Adopt a turtle: why, three steps, packages, patients, gift, Friends of OKEAM, FAQ |
+| `/team` | Team placeholders |
+| `/visit` | Station visits, max. 10 people a day |
+| `/support` | Get involved: adopt, monthly gifts, visits |
+| `/contact` | Placeholder contact form (nothing is sent) |
+| `/privacy`, `/imprint` | Placeholder legal pages |
 | `/checkout` | Placeholder only. Adopt, gift, and monthly buttons land here. Nothing is charged. |
 
 ## Run it
@@ -51,7 +59,7 @@ The featured package card and the footer use exactly `#59a9c4` with white text a
 
 ## Swap the content
 
-All stand-in copy is marked as a placeholder: patient names, team members, partners, contact details, and photos.
+Team names, partner names, and contact details are still placeholders. Patient names John Peter and Irrequieta travel with the photographs in `public/images/`.
 
 | File | Replace |
 | --- | --- |
@@ -63,23 +71,24 @@ All stand-in copy is marked as a placeholder: patient names, team members, partn
 | `src/content/reels.ts` | Social cards (they link to the Instagram profile) |
 | `src/content/steps.ts` | Rescue / treatment / release, and the three adoption steps |
 | `src/content/site.ts` | Navigation, about, visit, contact, social handle |
-| `src/content/hero.ts` | Hero headline and video paths |
+| `src/content/hero.ts` | Hero headline, video paths, and poster |
+| `src/content/adopt.ts` | Adopt page hero, reasons, gift block, and closing line |
+| `src/content/directory.ts` | Patients page cards and filter labels |
+| `src/content/tracking.ts` | Example satellite tracks (swap this for a live tag API later) |
+| `src/content/pages.ts` | About, rehabilitation, team, visit, support, contact, and legal copy |
 
 ### Photos
 
-Cards render `Media` from `src/components/PlaceholderImage.tsx`. Today each record points at a generated ocean-colour scene:
+Optimised WebP files live in `public/images/`. Content records point at them, and `Media` renders them with `next/image` (`fill`, `object-cover`, responsive `sizes`).
 
 ```ts
-image: { scene: "turtle", seed: 1 }
+image: "/images/john-peter.webp",
+imageAlt: "Loggerhead sea turtle John Peter swims in a rehabilitation tank",
 ```
 
-When a real photo is ready, put the file in `public/images/` and point the record at it:
+Team portraits are still generated placeholders. To replace any photo, drop a new file in `public/images/` and change the path in `src/content`. Do not hotlink photos.
 
-```ts
-image: "/images/patients/placeholder-name-01.jpg"
-```
-
-`imageAlt` stays next to that field. Do not hotlink photos.
+The hero poster is `/images/loggerhead-turtle-banner.webp`, set as `poster` in `src/content/hero.ts`.
 
 `ImageBlob` masks its children with `public/shape.svg` (the hero and about shapes from the design).
 
@@ -93,12 +102,12 @@ Paths live in one place, `src/content/hero.ts`:
 | --- | --- | --- |
 | `src` | `public/video/hero.mp4` | Desktop film (the file supplied for the site) |
 | `mobileSrc` | `public/video/hero-mobile.mp4` | Lighter file for narrow screens |
-| `poster` | `public/video/hero-poster.jpg` | Ocean-colour poster |
+| `poster` | `public/images/loggerhead-turtle-banner.webp` | Still shown before the video, and when motion is reduced |
 
 To replace the film later:
 
 1. Drop the new file at `public/video/hero.mp4` (or change `src` if the filename changes).
-2. Replace `public/video/hero-poster.jpg` if the fallback colour or frame should change. A flat ocean-colour image is enough.
+2. Replace the poster path in `src/content/hero.ts` if the fallback still should change. A photo or a flat ocean-colour image both work.
 3. Rebuild the mobile file so phones do not download the full film:
 
 ```bash
